@@ -11,13 +11,11 @@ public class ShapeFactory {
     }
 
     public static Shape createShape(ShapeType shapeType) {
-        Shape shape = null;
-        if (shapeType == ShapeType.CIRCLE) {
-            shape = new Circle();
-        } else if (shapeType == ShapeType.SQUARE) {
-            shape = new Square();
-        } else {
-            throw new InvalidShapeException(shapeType + " Shape is not handled...");
+        Shape shape;
+        switch (shapeType) {
+            case ShapeType.CIRCLE -> shape = new Circle();
+            case ShapeType.SQUARE -> shape = new Square();
+            default -> throw new InvalidShapeException(shapeType + " Shape is not handled...");
         }
         return shape;
     }
